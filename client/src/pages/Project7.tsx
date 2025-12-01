@@ -1327,8 +1327,7 @@ export default function Project7Page() {
                     {/* Data loaded */}
                     {!patientsLoading && allPatients.length > 0 && (
                       <>
-                    
-                    {/* Mobile: Cards view */}
+                        {/* Mobile: Cards view */}
                     <div className="md:hidden p-4 space-y-4 max-h-96 overflow-y-auto">
                       {currentPatients.map((patient, index) => {
                         const getRiskColor = (risk: string) => {
@@ -1475,6 +1474,7 @@ export default function Project7Page() {
                         </div>
                       </div>
                     </div>
+                      </>
                     )}
                   </div>
                 </div>
