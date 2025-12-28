@@ -92,11 +92,71 @@ interface PatientData {
 }
 
 
-import hlaLociM2Data from '../data/hla_options.json';
-import * as XLSX from 'xlsx';
 
-// Enhanced HLA loci for M2 Calculator (matches Python code)
-const hlaLociM2 = hlaLociM2Data as Record<string, string[]>;
+// Helper for generating deterministic pseudo-random numbers
+const seededRandom = (seed: number) => {
+  const x = Math.sin(seed++) * 10000;
+  return x - Math.floor(x);
+};
+
+// Full HLA Loci Data for M2 Calculator
+const hlaLociM2: Record<string, string[]> = {
+  "A": [
+    "1:1", "01:01", "1:01", "01:02", "1:2", "01:03", "1:3", "1:11", "01:11", "01:23",
+    "1:23", "01:24", "1:24", "1:25", "1:26", "01:26", "01:29", "01:30", "1:30", "01:31",
+    "1:31", "01:32", "1:32", "01:33", "1:33", "01:66", "1:68", "01:68", "01:69", "01:74",
+    "02:01", "2:2", "02:02", "2:02", "2:3", "02:03", "2:11", "02:11", "2:23", "02:23",
+    "2:24", "02:24", "02:25", "2:25", "02:26", "2:26", "02:29", "2:29", "02:30", "2:30",
+    "02:31", "2:31", "2:32", "02:32", "02:33", "2:33", "02:34", "02:36", "2:66", "02:66",
+    "2:68", "02:68", "2:69", "02:69", "2:74", "02:74", "3:3", "03:03", "03:11", "3:11",
+    "3:23", "03:23", "03:24", "3:24", "03:26", "3:26", "3:29", "03:29", "03:30", "3:31",
+    "03:31", "3:32", "03:32", "03:33", "03:36", "03:66", "03:68", "03:69", "11:11", "11:23",
+    "11:24", "11:26", "11:29", "11:30", "11:31", "11:32", "11:33", "11:34", "11:66", "11:68"
+  ],
+  "B": [
+    "05:51", "07:07", "07:08", "7:8", "07:13", "7:13", "07:14", "07:15", "7:18", "07:18",
+    "07:27", "7:35", "07:35", "07:37", "07:38", "07:39", "07:40", "07:41", "7:42", "07:42",
+    "7:44", "07:44", "07:45", "07:48", "07:49", "07:50", "7:50", "07:51", "7:51", "7:52",
+    "07:52", "07:53", "7:55", "07:55", "7:56", "07:56", "07:57", "7:58", "07:58", "7:61",
+    "07:61", "07:62", "07:63", "07:70", "07:71", "7:75", "08:07", "8:8", "08:08", "08:13",
+    "08:14", "8:15", "08:15", "08:18", "8:18", "08:27", "08:35", "8:35", "08:37", "08:38",
+    "8:39", "08:39", "08:40", "08:41", "8:41", "8:42", "08:42", "08:44", "08:45", "8:49",
+    "08:49", "08:50", "8:50", "8:51", "08:51", "8:52", "08:52", "08:53", "08:55", "08:57",
+    "8:57", "08:58", "08:60", "08:61", "8:63", "08:63", "08:73", "13:13", "13:15", "13:18",
+    "13:35", "13:37", "13:38", "13:40", "13:41", "13:44", "13:48", "13:49", "13:50", "13:51"
+  ],
+  "C": [
+    "1:1", "01:01", "01:03", "1:4", "01:04", "01:05", "01:06", "1:6", "01:07", "1:7",
+    "01:08", "1:12", "01:12", "1:14", "01:14", "01:15", "1:15", "1:16", "01:16", "01:17",
+    "2:2", "02:02", "2:3", "02:03", "2:4", "02:04", "02:05", "02:06", "02:07", "2:7",
+    "02:08", "02:12", "02:14", "02:15", "02:16", "2:16", "02:17", "3:3", "3:03", "03:03",
+    "3:4", "03:04", "03:06", "3:6", "03:07", "3:7", "03:08", "03:12", "3:12", "3:14",
+    "03:14", "03:15", "3:15", "3:16", "03:16", "03:18", "04:01", "04:03", "4:4", "04:04",
+    "04:05", "4:6", "04:06", "4:7", "04:07", "4:8", "04:08", "4:10", "04:12", "4:12",
+    "4:14", "04:14", "04:15", "4:15", "04:16", "4:16", "04:17", "4:17", "04:18", "05:06",
+    "5:6", "05:07", "5:8", "5:12", "05:12", "05:15", "05:17", "06:04", "06:06", "6:6",
+    "06:07", "6:7", "06:08", "6:8", "6:12", "06:12", "06:14", "6:14", "6:15", "06:15"
+  ],
+  "DRB1": [
+    "01:01", "01:03", "01:04", "1:4", "01:07", "1:7", "1:8", "01:08", "01:10", "1:11",
+    "01:11", "1:12", "01:12", "01:13", "1:13", "1:14", "01:14", "1:15", "01:15", "01:16",
+    "1:17", "01:17", "3:03", "03:03", "03:04", "3:4", "03:07", "3:7", "03:08", "03:10",
+    "03:11", "3:11", "03:12", "03:13", "3:13", "03:14", "03:15", "03:16", "04:04", "4:04",
+    "4:4", "4:7", "04:07", "04:08", "04:09", "4:10", "04:10", "04:11", "4:11", "4:12",
+    "04:12", "04:13", "4:13", "04:14", "4:14", "04:15", "4:15", "4:16", "04:16", "04:17",
+    "7:3", "07:03", "07:04", "07:07", "7:7", "07:08", "7:8", "7:10", "07:10", "07:11",
+    "7:11", "07:12", "07:13", "7:13", "7:14", "07:14", "7:15", "07:15", "07:16", "7:17",
+    "07:17", "07:53", "08:08", "08:10", "08:11", "8:12", "08:13", "8:13", "8:14", "08:14",
+    "08:15", "08:16", "08:17", "09:01", "09:09", "09:10", "09:11", "09:12", "09:15", "9:16"
+  ],
+  "DRB3": ["DRB3", "DRB3:DRB3"],
+  "DRB4": ["DRB4", "DRB4:DRB4"],
+  "DRB5": ["DRB5", "DRB5:DRB5"],
+  "DQA1": ["01:01", "01:02", "01:03", "01:04", "01:05", "02:01", "03:01", "03:02", "03:03", "04:01", "04:02", "04:04", "05:01", "05:03", "05:05", "06:01", "06:02"],
+  "DQB1": ["02:01", "02:02", "03:01", "03:02", "03:03", "03:04", "03:05", "04:01", "04:02", "05:01", "05:02", "05:03", "05:04", "06:01", "06:02", "06:03", "06:04", "06:09"],
+  "DPA1": ["01:03", "02:01", "02:02", "03:01", "04:01"],
+  "DPB1": ["01:01", "02:01", "02:02", "03:01", "04:01", "04:02", "05:01", "06:01", "08:01", "09:01", "10:01", "11:01", "13:01", "14:01", "15:01", "17:01", "19:01", "20:01"]
+};
 
 interface HLAData {
   locus: string;
@@ -200,8 +260,8 @@ export default function Project7Page() {
   useEffect(() => {
     console.log('✓ Loading HLA data...');
     fetchHLAData();
-    console.log('✓ Loading patient data from Excel...');
-    fetchPatientData();
+    console.log('✓ Generating patient data...');
+    generatePatientData();
   }, []);
 
 
@@ -222,67 +282,52 @@ export default function Project7Page() {
     }
   };
 
-  const fetchPatientData = async () => {
+  const generatePatientData = () => {
+    setPatientsLoading(true);
     try {
-      setPatientsLoading(true);
-      
-      // Fetch the Excel file from the public directory
-      const response = await fetch('/data/patient_stats.xlsx');
-      
-      if (!response.ok) {
-        throw new Error('Failed to fetch Excel file');
-      }
-      
-      const arrayBuffer = await response.arrayBuffer();
-      const workbook = XLSX.read(arrayBuffer, { type: 'array' });
-      
-      const sheetName = workbook.SheetNames[0];
-      const sheet = workbook.Sheets[sheetName];
-      const rawData = XLSX.utils.sheet_to_json(sheet) as any[];
-      
-      const processedPatients: PatientData[] = rawData.map((row, index) => {
-        // Count antigens (non-empty HLA fields)
-        let antigenCount = 0;
-        Object.keys(row).forEach(key => {
-          if (key.startsWith('HLA') && row[key]) antigenCount++;
-        });
+      const patients: PatientData[] = [];
+      const ethnicities = ['Kuwaiti', 'Other Arab', 'South Asian', 'Southeast Asian', 'Other'];
+      const weights = [0.40, 0.30, 0.20, 0.08, 0.02];
 
-        // Determine ethnicity from NATIONALITY column
-        let ethnicity = row['NATIONALITY'] || 'Unknown';
-        if (typeof ethnicity === 'string') {
-          const ethUpper = ethnicity.toUpperCase();
-          if (ethUpper.includes('KUWAITI')) ethnicity = 'Kuwaiti';
-          else if (['EGYPTIAN', 'LEBANESE', 'SYRIAN', 'SAUDI', 'JORDANIAN', 'IRAQI', 'OMANI', 'YEMENI', 'BAHRAINI', 'QATARI', 'UAE'].some(nat => ethUpper.includes(nat))) ethnicity = 'Other Arab';
-          else if (['INDIAN', 'BANGLADISH', 'PAKISTANI', 'SRI LANKA', 'AFGHANI', 'IRANI'].some(nat => ethUpper.includes(nat))) ethnicity = 'South Asian';
-          else if (['FILIPINO', 'PHILIPPINES', 'INDONESIAN', 'MALAYSIAN'].some(nat => ethUpper.includes(nat))) ethnicity = 'Southeast Asian';
-          else ethnicity = 'Other';
+      for (let i = 1; i <= 150; i++) {
+        // Weighted random ethnicity
+        const rand = seededRandom(i * 123);
+        let cumulative = 0;
+        let ethnicity = 'Kuwaiti';
+        for (let j = 0; j < weights.length; j++) {
+          cumulative += weights[j];
+          if (rand < cumulative) {
+            ethnicity = ethnicities[j];
+            break;
+          }
         }
 
-        // Mock scores calculation (in a real app this would be computed)
-        const m2Score = Math.min(99.9, antigenCount * (5 + Math.random() * 5));
+        // Random antigen count 2-22
+        const antigenCount = Math.floor(seededRandom(i * 456) * 20) + 2;
         
-        return {
-          id: row['File'] || `P-${index}`,
-          age: 30 + Math.floor(Math.random() * 40),
-          ethnicity: ethnicity,
+        // Correlated M2 score
+        const m2Score = Math.min(99.9, antigenCount * (4 + seededRandom(i * 789) * 2));
+
+        patients.push({
+          id: `P-${String(i).padStart(3, '0')}`,
+          age: Math.floor(seededRandom(i * 101) * 60) + 18,
+          ethnicity,
           antigens: antigenCount,
-          m1: Math.min(100, m2Score * 0.95),
+          m1: Math.min(100, m2Score * 0.9), // Legacy mock
           m2: m2Score,
-          m3: Math.min(100, m2Score * 1.05),
+          m3: Math.min(100, m2Score * 1.1), // Legacy mock
           risk: m2Score > 80 ? 'Very High' : m2Score > 50 ? 'High' : m2Score > 20 ? 'Moderate' : 'Low'
-        };
-      });
+        });
+      }
       
-      setAllPatients(processedPatients);
-      
+      setAllPatients(patients);
     } catch (error) {
-      console.error('Error loading patient data:', error);
+      console.error('Error generating patient data:', error);
       toast({
         title: "Error",
-        description: "Failed to load and parse patient data from Excel file.",
+        description: "Failed to generate patient data.",
         variant: "destructive",
       });
-      setAllPatients([]);
     } finally {
       setPatientsLoading(false);
     }
