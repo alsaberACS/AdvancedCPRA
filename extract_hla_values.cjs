@@ -31,26 +31,35 @@ try {
   for (const [locus, columns] of Object.entries(lociConfig)) {
     const uniqueValues = new Set();
     
+    // We expect exactly two columns per locus for this specific format "val1:val2"
+    const col1 = columns[0];
+    const col2 = columns[1];
+
     data.forEach(row => {
-      columns.forEach(col => {
-        const val = row[col];
-        if (val !== undefined && val !== null && val !== '') {
-          // Normalize value: convert to string and trim
-          let cleanVal = String(val).trim();
-          // Add to set
-          uniqueValues.add(cleanVal);
+      let v1 = row[col1];
+      let v2 = row[col2];
+      
+      let hasV1 = (v1 !== undefined && v1 !== null && v1 !== '');
+      let hasV2 = (v2 !== undefined && v2 !== null && v2 !== '');
+      
+      if (hasV1 || hasV2) {
+        let val1 = hasV1 ? String(v1).trim() : '';
+        let val2 = hasV2 ? String(v2).trim() : '';
+        
+        // Format as "v1:v2" if both exist, otherwise just the one that exists
+        // The user specifically asked for "01:02" where 01 is set1 and 02 is set2
+        if (hasV1 && hasV2) {
+           uniqueValues.add(`${val1}:${val2}`);
+        } else if (hasV1) {
+           uniqueValues.add(val1);
+        } else if (hasV2) {
+           uniqueValues.add(val2);
         }
-      });
+      }
     });
     
-    // Sort logically: numeric if possible, else alphabetical
+    // Sort logically
     const sortedValues = Array.from(uniqueValues).sort((a, b) => {
-      // Try to parse as float for comparison
-      const numA = parseFloat(a);
-      const numB = parseFloat(b);
-      
-      const isNumA = !isNaN(numA) && String(numA) === a.replace(/^0+/, ''); // Check if it looks like a number (ignoring leading zeros for parsing check)
-      // Actually simpler: just use alphanumeric sort with numeric option
       return a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' });
     });
     
