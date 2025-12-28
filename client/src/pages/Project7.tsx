@@ -94,17 +94,17 @@ interface PatientData {
 
 // Enhanced HLA loci for M2 Calculator (matches Python code)
 const hlaLociM2 = {
-  'A': [1, 2, 3, 11, 23, 24, 25, 26, 29, 30, 31, 32, 33, 34, 36, 66, 68, 69, 74, 80],
-  'B': [7, 8, 13, 15, 17, 18, 27, 35, 37, 38, 39, 40, 41, 42, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 67, 70, 71, 72, 73, 75, 76, 77, 78, 81, 82],
-  'C': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 15, 16, 17, 18],
-  'DRB1': [1, 3, 4, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18],
-  'DRB3': [1, 2, 3],
-  'DRB4': [1, 2],
-  'DRB5': [1, 2],
-  'DQB1': [2, 3, 4, 5, 6],
-  'DQA1': [1, 2, 3, 4, 5, 6],
-  'DPA1': [1, 2, 3],
-  'DPB1': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 17, 18, 19, 20, 21]
+  "A": ["01", "1", "02", "2", "3", "03", "11", "23", "24", "25", "26", "28", "29", "30", "31", "32", "33", "34", "36", "66", "68", "69", "74", "80"],
+  "B": ["05", "7", "07", "08", "8", "13", "14", "15", "18", "27", "32", "34", "35", "37", "38", "39", "40", "41", "42", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "55", "56", "57", "58", "60", "61", "62", "63", "64", "65", "70", "71", "72", "73", "75", "77"],
+  "C": ["1", "01", "2", "02", "03", "3", "4", "04", "5", "05", "06", "6", "7", "07", "8", "08", "09", "10", "12", "14", "15", "16", "17", "18"],
+  "DRB1": ["01", "1", "03", "3", "4", "04", "06", "07", "7", "08", "8", "9", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "53"],
+  "DRB3": ["DRB3"],
+  "DRB4": ["DRB4"],
+  "DRB5": ["DRB5"],
+  "DQB1": ["01", "2", "02", "03", "3", "04", "4", "5", "05", "6", "06", "07", "08", "09"],
+  "DQA1": ["01", "02", "03", "04", "05", "06"],
+  "DPA1": ["0", "01", "02", "03", "04", "05", "16", "17"],
+  "DPB1": ["01", "02", "03", "04", "05", "09", "10", "11", "13", "14", "15", "16", "17", "19", "21", "23", "26", "28", "29", "30", "33", "40", "45", "85", "296"]
 };
 
 interface HLAData {
@@ -119,7 +119,7 @@ interface CPRAM2Result {
   cpra_proportion: number;
   cpra_percentage: number;
   inputs: {
-    unacceptable_antigens: Record<string, number[]>;
+    unacceptable_antigens: Record<string, string[]>;
     ethnic_weights_original: Record<string, number>;
     ethnic_weights_normalized: Record<string, number>;
     total_loci_processed: number;
@@ -164,7 +164,7 @@ export default function Project7Page() {
   // M2 Calculator states
   const [cpraM2Result, setCpraM2Result] = useState<CPRAM2Result | null>(null);
   const [calculatingM2, setCalculatingM2] = useState(false);
-  const [selectedAntigensM2, setSelectedAntigensM2] = useState<Record<string, number[]>>({});
+  const [selectedAntigensM2, setSelectedAntigensM2] = useState<Record<string, string[]>>({});
   const [ethnicWeights, setEthnicWeights] = useState<Record<string, number>>({
     'Kuwaiti': 0.40,
     'Other Arab': 0.30,
@@ -337,7 +337,7 @@ export default function Project7Page() {
     }
   };
 
-  const toggleAntigenM2 = (locus: string, antigen: number) => {
+  const toggleAntigenM2 = (locus: string, antigen: string) => {
     setSelectedAntigensM2(prev => {
       const newState = { ...prev };
       if (!newState[locus]) {
@@ -756,12 +756,12 @@ export default function Project7Page() {
                              </Badge>
                           </div>
                           <MultiSelect
-                            options={antigens.map(String)}
-                            selected={(selectedAntigensM2[locus] || []).map(String)}
+                            options={antigens}
+                            selected={selectedAntigensM2[locus] || []}
                             onChange={(newSelected) => {
                               setSelectedAntigensM2(prev => ({
                                 ...prev,
-                                [locus]: newSelected.map(Number)
+                                [locus]: newSelected
                               }))
                             }}
                             placeholder={`Select ${locus} antigens...`}
