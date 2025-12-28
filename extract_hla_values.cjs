@@ -66,7 +66,10 @@ try {
     result[locus] = sortedValues;
   }
 
-  console.log(JSON.stringify(result, null, 2));
+  // Write to JSON file for frontend use
+  const outputPath = 'client/src/data/hla_options.json';
+  fs.writeFileSync(outputPath, JSON.stringify(result, null, 2));
+  console.log(`Successfully wrote HLA options to ${outputPath}`);
 
 } catch (e) {
   console.error(e);
