@@ -15,7 +15,6 @@ import { useTranslation } from 'react-i18next';
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { cn } from '@/lib/utils';
-import asiaLogo from '@assets/generated_images/asian_medical_logo.png';
 import drAhmadPhoto from '@assets/generated_images/professional_doctor_headshot.png';
 import dnaBackground from '@assets/generated_images/dna_helix_background.png';
 
@@ -1579,7 +1578,7 @@ export default function Project7Page() {
                   <Card className="border border-purple-200 bg-gradient-to-br from-purple-50 to-indigo-50 shadow-lg">
                     <CardHeader>
                       <CardTitle className="flex items-center gap-3 text-purple-900">
-                        <img src={asiaLogo} alt="ASIA Logo" className="w-8 h-8 rounded-full" />
+                        <Globe className="w-8 h-8 text-purple-600" />
                         ASIA Consulting & Training
                       </CardTitle>
                     </CardHeader>
