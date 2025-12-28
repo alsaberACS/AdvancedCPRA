@@ -16,7 +16,7 @@ import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, Command
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { cn } from '@/lib/utils';
 import drAhmadPhoto from '@assets/generated_images/professional_doctor_headshot.png';
-import dnaBackground from '@assets/generated_images/dna_helix_background.png';
+
 
 
 // MultiSelect Component
@@ -486,11 +486,12 @@ export default function Project7Page() {
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50">
       {/* Hero Section */}
       <div className="relative bg-gradient-to-r from-blue-600 via-indigo-700 to-purple-800 text-white overflow-hidden">
-        {/* DNA Background Image */}
-        <div 
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-30" 
-          style={{ backgroundImage: `url(${dnaBackground})` }}
-        ></div>
+        {/* Abstract Background Shapes */}
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute -top-[20%] -left-[10%] w-[50%] h-[120%] bg-blue-500/10 rounded-full blur-3xl transform rotate-12"></div>
+          <div className="absolute top-[20%] -right-[10%] w-[60%] h-[120%] bg-purple-500/10 rounded-full blur-3xl transform -rotate-12"></div>
+        </div>
+        
         {/* Elegant background overlay */}
         <div className="absolute inset-0 bg-gradient-to-br from-blue-900/60 via-indigo-900/40 to-purple-900/60"></div>
         <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 via-transparent to-purple-500/10"></div>
