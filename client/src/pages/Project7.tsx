@@ -93,6 +93,7 @@ interface PatientData {
 
 
 import hlaLociM2Data from '../data/hla_options.json';
+import patientDataRaw from '../data/patient_data.json';
 
 // Enhanced HLA loci for M2 Calculator (matches Python code)
 const hlaLociM2 = hlaLociM2Data as Record<string, string[]>;
@@ -223,10 +224,10 @@ export default function Project7Page() {
 
   const fetchPatientData = async () => {
     try {
-      const response = await fetch('/api/project7/patient-data');
-      const data = await response.json();
+      // Load directly from imported JSON
+      const data = patientDataRaw;
       
-      if (data.success && data.patients) {
+      if (data && data.patients) {
         setAllPatients(data.patients);
       } else {
         throw new Error('Failed to load patient data');
@@ -235,7 +236,7 @@ export default function Project7Page() {
       console.error('Error loading patient data:', error);
       toast({
         title: "Error",
-        description: "Failed to load patient data from Excel file.",
+        description: "Failed to load patient data from local file.",
         variant: "destructive",
       });
       // Fallback to empty array or show error state
