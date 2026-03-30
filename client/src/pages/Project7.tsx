@@ -22,35 +22,68 @@ import drAhmadPhoto from '@assets/generated_images/professional_doctor_headshot.
 // MultiSelect Component
 function MultiSelect({ options, selected, onChange, placeholder, labelPrefix = "" }: { options: string[], selected: string[], onChange: (val: string[]) => void, placeholder: string, labelPrefix?: string }) {
   const [open, setOpen] = useState(false)
+  const [searchValue, setSearchValue] = useState("")
+
+  // Determine all options including parent prefixes
+  const extendedOptions = Array.from(new Set(
+    options.flatMap(opt => {
+      if (opt.includes(':')) {
+        return [opt.split(':')[0], opt];
+      }
+      return [opt];
+    })
+  )).sort((a, b) => {
+    const prefixA = a.split(':')[0];
+    const prefixB = b.split(':')[0];
+    const numA = parseInt(prefixA, 10);
+    const numB = parseInt(prefixB, 10);
+    
+    // Sort by prefix number first
+    if (numA !== numB && !isNaN(numA) && !isNaN(numB)) {
+      return numA - numB;
+    }
+    
+    // If same prefix, parent comes BEFORE children
+    if (a === prefixA && b !== prefixB) return -1; // a is parent, b is child
+    if (b === prefixB && a !== prefixA) return 1;  // b is parent, a is child
+    
+    return a.localeCompare(b);
+  });
 
   const handleSelect = (currentValue: string) => {
     const isSelected = selected.includes(currentValue)
+    
+    // If it's a parent group prefix (e.g., "01")
+    if (!currentValue.includes(':')) {
+      // Find all children for this parent that are in the options list
+      const children = options.filter(opt => opt.startsWith(`${currentValue}:`));
+      
+      if (isSelected) {
+        // Unselect parent and all children
+        onChange(selected.filter((item) => item !== currentValue && !children.includes(item)));
+      } else {
+        // Select parent and all children
+        const newSelected = new Set([...selected, currentValue, ...children]);
+        onChange(Array.from(newSelected));
+      }
+      return;
+    }
+
+    // Normal selection for specific alleles
     if (isSelected) {
-      onChange(selected.filter((item) => item !== currentValue))
+      // Unselecting a child should also unselect the parent if it was selected
+      const prefix = currentValue.split(':')[0];
+      onChange(selected.filter((item) => item !== currentValue && item !== prefix));
     } else {
-      onChange([...selected, currentValue])
+      // Check if all other children are selected, if so maybe select parent (optional, leaving as explicit select for now)
+      onChange([...selected, currentValue]);
     }
   }
 
-  // Group options by their prefix (everything before the colon)
-  const groupedOptions = options.reduce((acc, option) => {
-    const prefix = option.split(':')[0] || 'Other';
-    if (!acc[prefix]) {
-      acc[prefix] = [];
-    }
-    acc[prefix].push(option);
-    return acc;
-  }, {} as Record<string, string[]>);
-
-  // Sort the groups numerically
-  const sortedPrefixes = Object.keys(groupedOptions).sort((a, b) => {
-    const numA = parseInt(a, 10);
-    const numB = parseInt(b, 10);
-    if (!isNaN(numA) && !isNaN(numB)) {
-      return numA - numB;
-    }
-    return a.localeCompare(b);
-  });
+  // Filter options based on search
+  const filteredOptions = extendedOptions.filter(opt => 
+    opt.toLowerCase().includes(searchValue.toLowerCase())
+  );
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -71,17 +104,25 @@ function MultiSelect({ options, selected, onChange, placeholder, labelPrefix = "
       </PopoverTrigger>
       <PopoverContent className="w-[200px] p-0" align="start">
         <Command>
-          <CommandInput placeholder={`Search...`} />
+          <CommandInput 
+            placeholder={`Search...`} 
+            value={searchValue} 
+            onValueChange={setSearchValue} 
+          />
           <CommandList className="max-h-64 overflow-auto">
              <CommandEmpty>No antigen found.</CommandEmpty>
-             {sortedPrefixes.map(prefix => (
-               <CommandGroup key={prefix} heading={prefix}>
-                 {groupedOptions[prefix].map((option) => (
+             <CommandGroup>
+               {filteredOptions.map((option) => {
+                 const isParent = !option.includes(':');
+                 return (
                    <CommandItem
                      key={option}
                      value={option}
                      onSelect={() => handleSelect(option)}
-                     className="cursor-pointer"
+                     className={cn(
+                       "cursor-pointer",
+                       isParent ? "font-bold border-t border-slate-100 mt-1 pt-2 pb-1" : "pl-6 text-sm"
+                     )}
                    >
                      <div className="flex items-center gap-2 w-full pointer-events-none">
                        <Checkbox
@@ -91,9 +132,9 @@ function MultiSelect({ options, selected, onChange, placeholder, labelPrefix = "
                        <span>{labelPrefix}{option}</span>
                      </div>
                    </CommandItem>
-                 ))}
-               </CommandGroup>
-             ))}
+                 );
+               })}
+             </CommandGroup>
           </CommandList>
         </Command>
       </PopoverContent>
