@@ -1130,7 +1130,6 @@ export default function Project7Page() {
                               }))
                             }}
                             placeholder={`Select ${locus} antigens...`}
-                            labelPrefix={locus === 'C' ? 'Cw' : ''}
                           />
                           
                           {/* Selected tags area */}
@@ -1138,7 +1137,7 @@ export default function Project7Page() {
                             {selectedAntigensM2[locus]?.length > 0 ? (
                               selectedAntigensM2[locus]?.map(antigen => (
                                 <Badge key={antigen} variant="secondary" className="pl-2.5 pr-1 py-1 flex items-center gap-1 bg-white border shadow-sm hover:bg-slate-50">
-                                  <span className="font-medium text-purple-700">{locus === 'C' ? `Cw${antigen}` : antigen}</span>
+                                  <span className="font-medium text-purple-700">{antigen}</span>
                                   <button
                                     className="ml-1 p-0.5 hover:bg-red-100 hover:text-red-600 rounded-full transition-colors"
                                     onClick={() => toggleAntigenM2(locus, antigen)}
@@ -1186,7 +1185,7 @@ export default function Project7Page() {
                                   className="cursor-pointer" 
                                   onClick={() => toggleAntigenM2(locus, antigen)}
                                 >
-                                  {locus === 'C' ? `Cw${antigen}` : antigen} ×
+                                  {antigen} ×
                                 </Badge>
                               ))}
                             </div>
