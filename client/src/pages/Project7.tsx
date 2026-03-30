@@ -52,31 +52,10 @@ function MultiSelect({ options, selected, onChange, placeholder, labelPrefix = "
 
   const handleSelect = (currentValue: string) => {
     const isSelected = selected.includes(currentValue)
-    
-    // If it's a parent group prefix (e.g., "01")
-    if (!currentValue.includes(':')) {
-      // Find all children for this parent that are in the options list
-      const children = options.filter(opt => opt.startsWith(`${currentValue}:`));
-      
-      if (isSelected) {
-        // Unselect parent and all children
-        onChange(selected.filter((item) => item !== currentValue && !children.includes(item)));
-      } else {
-        // Select parent and all children
-        const newSelected = new Set([...selected, currentValue, ...children]);
-        onChange(Array.from(newSelected));
-      }
-      return;
-    }
-
-    // Normal selection for specific alleles
     if (isSelected) {
-      // Unselecting a child should also unselect the parent if it was selected
-      const prefix = currentValue.split(':')[0];
-      onChange(selected.filter((item) => item !== currentValue && item !== prefix));
+      onChange(selected.filter((item) => item !== currentValue))
     } else {
-      // Check if all other children are selected, if so maybe select parent (optional, leaving as explicit select for now)
-      onChange([...selected, currentValue]);
+      onChange([...selected, currentValue])
     }
   }
 
