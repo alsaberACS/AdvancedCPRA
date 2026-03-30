@@ -32,6 +32,26 @@ function MultiSelect({ options, selected, onChange, placeholder, labelPrefix = "
     }
   }
 
+  // Group options by their prefix (everything before the colon)
+  const groupedOptions = options.reduce((acc, option) => {
+    const prefix = option.split(':')[0] || 'Other';
+    if (!acc[prefix]) {
+      acc[prefix] = [];
+    }
+    acc[prefix].push(option);
+    return acc;
+  }, {} as Record<string, string[]>);
+
+  // Sort the groups numerically
+  const sortedPrefixes = Object.keys(groupedOptions).sort((a, b) => {
+    const numA = parseInt(a, 10);
+    const numB = parseInt(b, 10);
+    if (!isNaN(numA) && !isNaN(numB)) {
+      return numA - numB;
+    }
+    return a.localeCompare(b);
+  });
+
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
@@ -52,26 +72,28 @@ function MultiSelect({ options, selected, onChange, placeholder, labelPrefix = "
       <PopoverContent className="w-[200px] p-0" align="start">
         <Command>
           <CommandInput placeholder={`Search...`} />
-          <CommandList>
+          <CommandList className="max-h-64 overflow-auto">
              <CommandEmpty>No antigen found.</CommandEmpty>
-             <CommandGroup className="max-h-64 overflow-auto">
-              {options.map((option) => (
-                <CommandItem
-                  key={option}
-                  value={option}
-                  onSelect={() => handleSelect(option)}
-                  className="cursor-pointer"
-                >
-                  <div className="flex items-center gap-2 w-full pointer-events-none">
-                    <Checkbox
-                      checked={selected.includes(option)}
-                      className="border-slate-300 data-[state=checked]:bg-purple-600 data-[state=checked]:border-purple-600"
-                    />
-                    <span>{labelPrefix}{option}</span>
-                  </div>
-                </CommandItem>
-              ))}
-            </CommandGroup>
+             {sortedPrefixes.map(prefix => (
+               <CommandGroup key={prefix} heading={prefix}>
+                 {groupedOptions[prefix].map((option) => (
+                   <CommandItem
+                     key={option}
+                     value={option}
+                     onSelect={() => handleSelect(option)}
+                     className="cursor-pointer"
+                   >
+                     <div className="flex items-center gap-2 w-full pointer-events-none">
+                       <Checkbox
+                         checked={selected.includes(option)}
+                         className="border-slate-300 data-[state=checked]:bg-purple-600 data-[state=checked]:border-purple-600"
+                       />
+                       <span>{labelPrefix}{option}</span>
+                     </div>
+                   </CommandItem>
+                 ))}
+               </CommandGroup>
+             ))}
           </CommandList>
         </Command>
       </PopoverContent>
@@ -370,16 +392,13 @@ const hlaLociM2: Record<string, string[]> = {
     "13:48", "13:49", "13:50", "13:51"
   ],
   "C": [
-    "1:1", "01:01", "01:03", "1:4", "01:04", "01:05", "01:06", "1:6", "01:07", "1:7",
-    "01:08", "1:12", "01:12", "1:14", "01:14", "01:15", "1:15", "1:16", "01:16", "01:17",
-    "2:2", "02:02", "2:3", "02:03", "2:4", "02:04", "02:05", "02:06", "02:07", "2:7",
-    "02:08", "02:12", "02:14", "02:15", "02:16", "2:16", "02:17", "3:3", "3:03", "03:03",
-    "3:4", "03:04", "03:06", "3:6", "03:07", "3:7", "03:08", "03:12", "3:12", "3:14",
-    "03:14", "03:15", "3:15", "3:16", "03:16", "03:18", "04:01", "04:03", "4:4", "04:04",
-    "04:05", "4:6", "04:06", "4:7", "04:07", "4:8", "04:08", "4:10", "04:12", "4:12",
-    "4:14", "04:14", "04:15", "4:15", "04:16", "4:16", "04:17", "4:17", "04:18", "05:06",
-    "5:6", "05:07", "5:8", "5:12", "05:12", "05:15", "05:17", "06:04", "06:06", "6:6",
-    "06:07", "6:7", "06:08", "6:8", "6:12", "06:12", "06:14", "6:14", "6:15", "06:15"
+    "01:01", "01:03", "01:04", "01:05", "01:06", "01:07", "01:08", "01:12", "01:14", "01:15",
+    "01:16", "01:17", "02:02", "02:03", "02:04", "02:05", "02:06", "02:07", "02:08", "02:12",
+    "02:14", "02:15", "02:16", "02:17", "03:03", "03:04", "03:06", "03:07", "03:08", "03:12",
+    "03:14", "03:15", "03:16", "03:18", "04:01", "04:03", "04:04", "04:05", "04:06", "04:07",
+    "04:08", "04:10", "04:12", "04:14", "04:15", "04:16", "04:17", "04:18", "05:06", "05:07",
+    "05:08", "05:12", "05:15", "05:17", "06:04", "06:06", "06:07", "06:08", "06:12", "06:14",
+    "06:15"
   ],
   "DRB1": [
     "01:01", "01:03", "01:04", "01:07", "01:08", "01:10", "01:11", "01:12", "01:13", "01:14",
