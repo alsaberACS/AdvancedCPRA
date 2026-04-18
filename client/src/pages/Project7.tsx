@@ -24,31 +24,8 @@ function MultiSelect({ options, selected, onChange, placeholder, labelPrefix = "
   const [open, setOpen] = useState(false)
   const [searchValue, setSearchValue] = useState("")
 
-  // Determine all options including parent prefixes
-  const extendedOptions = Array.from(new Set(
-    options.flatMap(opt => {
-      if (opt.includes(':')) {
-        return [opt.split(':')[0], opt];
-      }
-      return [opt];
-    })
-  )).sort((a, b) => {
-    const prefixA = a.split(':')[0];
-    const prefixB = b.split(':')[0];
-    const numA = parseInt(prefixA, 10);
-    const numB = parseInt(prefixB, 10);
-    
-    // Sort by prefix number first
-    if (numA !== numB && !isNaN(numA) && !isNaN(numB)) {
-      return numA - numB;
-    }
-    
-    // If same prefix, parent comes BEFORE children
-    if (a === prefixA && b !== prefixB) return -1; // a is parent, b is child
-    if (b === prefixB && a !== prefixA) return 1;  // b is parent, a is child
-    
-    return a.localeCompare(b);
-  });
+  // Use options directly as provided by UNOS, which are already correctly ordered and include parents
+  const extendedOptions = options;
 
   const handleSelect = (currentValue: string) => {
     const isSelected = selected.includes(currentValue)
@@ -92,7 +69,18 @@ function MultiSelect({ options, selected, onChange, placeholder, labelPrefix = "
              <CommandEmpty>No antigen found.</CommandEmpty>
              <CommandGroup>
                {filteredOptions.map((option) => {
+                 // For DR51, DR52, DR53, the broad antigens are 51, 52, 53.
+                 // The split antigens are 5*01, 5*02, etc., and specific alleles are 5*01:01
+                 // A parent is either a number without colon (like 01, 51), or a split without colon (like 5*01)
                  const isParent = !option.includes(':');
+                 
+                 // Add extra indentation for specific alleles
+                 const isSpecificAllele = option.includes(':');
+                 
+                 // Handle DR51, DR52, DR53 nesting - the broad antigen (e.g. 51) is a top level parent,
+                 // the splits (e.g. 5*01) are sub-parents, and the specific alleles (5*01:01) are children
+                 const isSubParent = option.includes('*') && !option.includes(':');
+                 
                  return (
                    <CommandItem
                      key={option}
@@ -100,7 +88,9 @@ function MultiSelect({ options, selected, onChange, placeholder, labelPrefix = "
                      onSelect={() => handleSelect(option)}
                      className={cn(
                        "cursor-pointer",
-                       isParent ? "font-bold border-t border-slate-100 mt-1 pt-2 pb-1" : "pl-6 text-sm"
+                       isParent ? "font-bold border-t border-slate-100 mt-1 pt-2 pb-1" : 
+                       isSubParent ? "font-medium pl-4 pt-1" : 
+                       "pl-8 text-sm text-slate-600"
                      )}
                    >
                      <div className="flex items-center gap-2 w-full pointer-events-none">
@@ -393,10 +383,10 @@ const calculateHardyWeinbergCPRA = (
 // Full HLA Loci Data for M2 Calculator
 const hlaLociM2: Record<string, string[]> = {
   "A": [
-    "1",
+    "01",
     "01:01",
     "01:02",
-    "2",
+    "02",
     "02:01",
     "02:02",
     "02:03",
@@ -405,10 +395,10 @@ const hlaLociM2: Record<string, string[]> = {
     "02:07",
     "02:10",
     "02:18",
-    "3",
+    "03",
     "03:01",
     "03:02",
-    "9",
+    "09",
     "10",
     "11",
     "11:01",
@@ -452,12 +442,12 @@ const hlaLociM2: Record<string, string[]> = {
     "80"
   ],
   "B": [
-    "5",
-    "7",
+    "05",
+    "07",
     "07:02",
     "07:03",
     "07:14",
-    "8",
+    "08",
     "08:01",
     "08:02",
     "08:03",
@@ -579,8 +569,8 @@ const hlaLociM2: Record<string, string[]> = {
     "83:01"
   ],
   "BW": [
-    "4",
-    "6"
+    "04",
+    "06"
   ],
   "C": [
     "01",
@@ -642,17 +632,17 @@ const hlaLociM2: Record<string, string[]> = {
     "18:02"
   ],
   "DRB1": [
-    "1",
+    "01",
     "01:01",
     "01:02",
     "01:03",
     "103",
-    "2",
-    "3",
+    "02",
+    "03",
     "03:01",
     "03:02",
     "03:03",
-    "4",
+    "04",
     "04:01",
     "04:02",
     "04:03",
@@ -662,15 +652,15 @@ const hlaLociM2: Record<string, string[]> = {
     "04:07",
     "04:10",
     "04:11",
-    "5",
-    "6",
-    "7",
-    "8",
+    "05",
+    "06",
+    "07",
+    "08",
     "08:01",
     "08:02",
     "08:03",
     "08:07",
-    "9",
+    "09",
     "09:01",
     "09:02",
     "10",
@@ -705,30 +695,30 @@ const hlaLociM2: Record<string, string[]> = {
     "18"
   ],
   "DQB1": [
-    "2",
+    "02",
     "02:01",
     "02:02",
-    "3",
+    "03",
     "03:01",
     "03:02",
     "03:03",
     "03:19",
-    "4",
+    "04",
     "04:01",
     "04:02",
-    "5",
+    "05",
     "05:01",
     "05:02",
     "05:03",
-    "6",
+    "06",
     "06:01",
     "06:02",
     "06:03",
     "06:04",
     "06:09",
-    "7",
-    "8",
-    "9"
+    "07",
+    "08",
+    "09"
   ],
   "DQA1": [
     "01",
