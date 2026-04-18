@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html>
+<head>
+<base href="_w_bce3063b/">
+    <script type="text/javascript">
+(function() {
+  var workerId = '_w_bce3063b';
+  // remove base href if worker ID is in url
+  if (window.location.href.indexOf(workerId) > 0) {
+    document.querySelector('base').removeAttribute('href');
+  }
+})();
+</script>
+
+      <script type="text/javascript">
+      var __connect = {
+        shinyPre101: false
+      }
+      </script>
+      
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+  <script type="application/shiny-singletons">c43e97d24bbfe816ff586588b948aad02137388d</script>
+  <script type="application/html-dependencies">jquery[3.5.1];shiny-css[1.6.0];shiny-javascript[1.6.0];selectize[0.12.4];bootstrap[3.4.1]</script>
+<script src="shared/jquery.min.js"></script>
+<link href="shared/shiny.min.css" rel="stylesheet" />
+<script src="shared/shiny.min.js"></script>
+<link href="shared/selectize/css/selectize.bootstrap3.css" rel="stylesheet" />
+<script src="shared/selectize/js/selectize.min.js"></script>
+<script src="shared/selectize/accessibility/js/selectize-plugin-a11y.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="shared/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+<link href="shared/bootstrap/accessibility/css/bootstrap-accessibility.min.css" rel="stylesheet" />
+<script src="shared/bootstrap/js/bootstrap.min.js"></script>
+<script src="shared/bootstrap/accessibility/js/bootstrap-accessibility.min.js"></script>  <title>OPTN CPRA Calculator</title>
+  <style>.shinyjs-hide { display: none !important; }</style>
+  <script>Shiny.addCustomMessageHandler('shinyjs-show', function(params) { shinyjs.debugMessage('shinyjs: calling function "show" with parameters:'); shinyjs.debugMessage(params); shinyjs.show(params);});
+Shiny.addCustomMessageHandler('shinyjs-hide', function(params) { shinyjs.debugMessage('shinyjs: calling function "hide" with parameters:'); shinyjs.debugMessage(params); shinyjs.hide(params);});
+Shiny.addCustomMessageHandler('shinyjs-toggle', function(params) { shinyjs.debugMessage('shinyjs: calling function "toggle" with parameters:'); shinyjs.debugMessage(params); shinyjs.toggle(params);});
+Shiny.addCustomMessageHandler('shinyjs-enable', function(params) { shinyjs.debugMessage('shinyjs: calling function "enable" with parameters:'); shinyjs.debugMessage(params); shinyjs.enable(params);});
+Shiny.addCustomMessageHandler('shinyjs-disable', function(params) { shinyjs.debugMessage('shinyjs: calling function "disable" with parameters:'); shinyjs.debugMessage(params); shinyjs.disable(params);});
+Shiny.addCustomMessageHandler('shinyjs-toggleState', function(params) { shinyjs.debugMessage('shinyjs: calling function "toggleState" with parameters:'); shinyjs.debugMessage(params); shinyjs.toggleState(params);});
+Shiny.addCustomMessageHandler('shinyjs-addClass', function(params) { shinyjs.debugMessage('shinyjs: calling function "addClass" with parameters:'); shinyjs.debugMessage(params); shinyjs.addClass(params);});
+Shiny.addCustomMessageHandler('shinyjs-removeClass', function(params) { shinyjs.debugMessage('shinyjs: calling function "removeClass" with parameters:'); shinyjs.debugMessage(params); shinyjs.removeClass(params);});
+Shiny.addCustomMessageHandler('shinyjs-toggleClass', function(params) { shinyjs.debugMessage('shinyjs: calling function "toggleClass" with parameters:'); shinyjs.debugMessage(params); shinyjs.toggleClass(params);});
+Shiny.addCustomMessageHandler('shinyjs-html', function(params) { shinyjs.debugMessage('shinyjs: calling function "html" with parameters:'); shinyjs.debugMessage(params); shinyjs.html(params);});
+Shiny.addCustomMessageHandler('shinyjs-onevent', function(params) { shinyjs.debugMessage('shinyjs: calling function "onevent" with parameters:'); shinyjs.debugMessage(params); shinyjs.onevent(params);});
+Shiny.addCustomMessageHandler('shinyjs-alert', function(params) { shinyjs.debugMessage('shinyjs: calling function "alert" with parameters:'); shinyjs.debugMessage(params); shinyjs.alert(params);});
+Shiny.addCustomMessageHandler('shinyjs-logjs', function(params) { shinyjs.debugMessage('shinyjs: calling function "logjs" with parameters:'); shinyjs.debugMessage(params); shinyjs.logjs(params);});
+Shiny.addCustomMessageHandler('shinyjs-runjs', function(params) { shinyjs.debugMessage('shinyjs: calling function "runjs" with parameters:'); shinyjs.debugMessage(params); shinyjs.runjs(params);});
+Shiny.addCustomMessageHandler('shinyjs-reset', function(params) { shinyjs.debugMessage('shinyjs: calling function "reset" with parameters:'); shinyjs.debugMessage(params); shinyjs.reset(params);});
+Shiny.addCustomMessageHandler('shinyjs-delay', function(params) { shinyjs.debugMessage('shinyjs: calling function "delay" with parameters:'); shinyjs.debugMessage(params); shinyjs.delay(params);});
+Shiny.addCustomMessageHandler('shinyjs-click', function(params) { shinyjs.debugMessage('shinyjs: calling function "click" with parameters:'); shinyjs.debugMessage(params); shinyjs.click(params);});
+Shiny.addCustomMessageHandler('shinyjs-refresh', function(params) { shinyjs.debugMessage('shinyjs: calling function "refresh" with parameters:'); shinyjs.debugMessage(params); shinyjs.refresh(params);});</script>
+  <script src="shinyjs/shinyjs-default-funcs.js"></script>
+  <script>shinyjs.debug = false;</script>
+<script src="__assets__/sockjs.min.js"></script>
+<script src="__assets__/shiny-server-client.min.js"></script>
+<script>preShinyInit({reconnect:true,reconnectTimeout:15000,disableProtocols:["htmlfile","xdr-streaming","xdr-polling"],token:true,workerId:true,subappTag:true,extendSession:true,fixupInternalLinks:true});</script>
+<link rel="stylesheet" type="text/css" href="__assets__/rstudio-connect.css"/>
+</head>
+<body>
+  <div class="container-fluid">
+    <style type="text/css">@import url('https://fonts.googleapis.com/css?family=Crimson+Text');
+
+#myTitle {
+  font-family: "Ubuntu";
+  font-size: 25px;
+	text-align: left;
+	color: #ffffff;
+	background-color: #0a3c6e;
+	text-rendering: optimizeLegibility;
+}
+
+#outputObjects {
+  font-family: "Crimson Text";
+	font-size: 20px;
+	color: #666666;
+	text-rendering: optimizeLegibility;
+}
+
+
+#cpraValue {
+  margin-top: 40px;
+}
+
+
+#userInput {
+  font-family: "Crimson Text";
+  text-align: left;
+  border-radius: 5px;
+	font-size: 14px;
+	font-weight: 500;
+	color: #666666;
+	background-color: #f5f5f5;
+	text-rendering: optimizeLegibility;
+	padding-top: 15px;
+	padding-right: 5px;
+	padding-left: 5px;
+	padding-bottom: 5px;
+}
+
+.CPRACalculatorTitle {
+    margin: 0px;
+    padding: 0 0 20px 10px;
+    font-family: ‘Ubuntu’, sans-serif;
+    color: #0a3c6e;
+}
+
+
+
+#controlButtons {
+   padding-bottom: 20px;
+   margin-top: 25px;
+}
+
+
+#interpretationText {
+  font-family: "Crimson Text";
+	font-size: 20px;
+	color: #666666;
+}
+
+#calculatedCPRA .col-sm-12 {
+  font-family: "Crimson Text";
+	font-size: 20px;
+	width: 100%;
+	color: #666666;
+  padding: 0px;
+}
+
+#CPRACalculatorWrapper table {
+   width: 100%;
+}
+
+#infoGraphic {
+  font-family: "Crimson Text";
+	font-size: 20px;
+	color: #666666;
+  padding-right: 5px;
+  padding-left: 5px;
+  padding-bottom: 30px;
+  padding-top: 30px;
+}
+
+
+/* Form field styling */
+.form-group label {
+  font-family: "Ubuntu";
+  text-align: left;
+}
+
+
+/* Form selected input styling */
+.selectize-control.multi .selectize-input > div {
+  font-family: "Ubuntu";
+  padding: 4px 8px;
+  border: 1px solid #ccc;
+  margin-right: 10px;
+  text-align: left;
+}
+
+/* Form input styling */
+.selectize-dropdown-content .option {
+  font-family: "Ubuntu";
+  text-align: left;
+}
+
+#controlbuttonContainer{
+  display: inline-block;
+  float: right;
+  margin-right: 15px;
+  
+}
+
+/* Form submit Reset Button styling */
+#resetAll {
+   color: #0a3c6e;
+   font-family: ‘Ubuntu’, sans-serif;
+   font-size: 14px;
+   font-weight: 400;
+/*   position: relative; */
+   /*top: 7px; */
+}
+
+.button {
+  margin-right: 40px;
+}
+
+/* Form submit submitButton styling */
+#submitButton {
+/* float: right; */
+ background-color: #0a3c6e;
+ font-family: "Ubuntu";
+ color: #fff;
+ margin-left: 50px;
+}
+
+
+#PplPlot {
+   max-width: 800px;
+}
+
+
+.shiny-input-container:not(.shiny-input-container-inline) {
+  width: 100%;
+}
+
+
+.shiny-output-error-validation {
+  color: #D8000C;
+  text-align: center;
+  font-family: "Ubuntu";
+}
+
+
+#calculatedCPRA .table > thead > tr > th, #calculatedCPRA .table > tbody > tr > td {
+  border-bottom: 0px;
+}
+.table tr:first-child {
+   border-bottom: 1px solid;
+}
+
+.table {
+   color: #fff;
+   background-color: #0a3c6e;
+   border-radius: 5px;
+}
+
+
+
+/*
+
+Initial state has table and plot hidden
+
+
+#Customize the timeout handling/text
+
+*/</style>
+    <div class="row" id="userInput">
+      <div class="row" id="inputButtons">
+        <h3 class="CPRACalculatorTitle">Unacceptable Antigens</h3>
+        <div class="col-sm-6" id="leftColumn">
+          <div class="form-group shiny-input-container">
+            <label class="control-label" id="anti.A-label" for="anti.A">A</label>
+            <div>
+              <select id="anti.A" class="form-control" multiple="multiple"><option value="1">1</option>
+<option value="01:01">01:01</option>
+<option value="01:02">01:02</option>
+<option value="2">2</option>
+<option value="02:01">02:01</option>
+<option value="02:02">02:02</option>
+<option value="02:03">02:03</option>
+<option value="02:05">02:05</option>
+<option value="02:06">02:06</option>
+<option value="02:07">02:07</option>
+<option value="02:10">02:10</option>
+<option value="02:18">02:18</option>
+<option value="3">3</option>
+<option value="03:01">03:01</option>
+<option value="03:02">03:02</option>
+<option value="9">9</option>
+<option value="10">10</option>
+<option value="11">11</option>
+<option value="11:01">11:01</option>
+<option value="11:02">11:02</option>
+<option value="19">19</option>
+<option value="23">23</option>
+<option value="24">24</option>
+<option value="24:02">24:02</option>
+<option value="24:03">24:03</option>
+<option value="25">25</option>
+<option value="26">26</option>
+<option value="26:01">26:01</option>
+<option value="26:02">26:02</option>
+<option value="26:03">26:03</option>
+<option value="28">28</option>
+<option value="29">29</option>
+<option value="29:01">29:01</option>
+<option value="29:02">29:02</option>
+<option value="30">30</option>
+<option value="30:01">30:01</option>
+<option value="30:02">30:02</option>
+<option value="31">31</option>
+<option value="32">32</option>
+<option value="32:04">32:04</option>
+<option value="33">33</option>
+<option value="33:01">33:01</option>
+<option value="33:03">33:03</option>
+<option value="34">34</option>
+<option value="34:01">34:01</option>
+<option value="34:02">34:02</option>
+<option value="36">36</option>
+<option value="43">43</option>
+<option value="66">66</option>
+<option value="66:01">66:01</option>
+<option value="66:02">66:02</option>
+<option value="68">68</option>
+<option value="68:01">68:01</option>
+<option value="68:02">68:02</option>
+<option value="69">69</option>
+<option value="74">74</option>
+<option value="80">80</option></select>
+              <script type="application/json" data-for="anti.A">{"plugins":["selectize-plugin-a11y"]}</script>
+            </div>
+          </div>
+          <div class="form-group shiny-input-container">
+            <label class="control-label" id="anti.B-label" for="anti.B">B</label>
+            <div>
+              <select id="anti.B" class="form-control" multiple="multiple"><option value="5">5</option>
+<option value="7">7</option>
+<option value="07:02">07:02</option>
+<option value="07:03">07:03</option>
+<option value="07:14">07:14</option>
+<option value="8">8</option>
+<option value="08:01">08:01</option>
+<option value="08:02">08:02</option>
+<option value="08:03">08:03</option>
+<option value="08:04">08:04</option>
+<option value="12">12</option>
+<option value="13">13</option>
+<option value="13:01">13:01</option>
+<option value="13:02">13:02</option>
+<option value="14">14</option>
+<option value="14:01">14:01</option>
+<option value="14:02">14:02</option>
+<option value="15">15</option>
+<option value="15:01">15:01</option>
+<option value="15:02">15:02</option>
+<option value="15:03">15:03</option>
+<option value="15:04">15:04</option>
+<option value="15:06">15:06</option>
+<option value="15:07">15:07</option>
+<option value="15:10">15:10</option>
+<option value="15:11">15:11</option>
+<option value="15:12">15:12</option>
+<option value="15:13">15:13</option>
+<option value="15:16">15:16</option>
+<option value="15:17">15:17</option>
+<option value="15:18">15:18</option>
+<option value="15:20">15:20</option>
+<option value="15:21">15:21</option>
+<option value="15:24">15:24</option>
+<option value="15:27">15:27</option>
+<option value="16">16</option>
+<option value="17">17</option>
+<option value="18">18</option>
+<option value="21">21</option>
+<option value="22">22</option>
+<option value="27">27</option>
+<option value="27:03">27:03</option>
+<option value="27:04">27:04</option>
+<option value="27:05">27:05</option>
+<option value="27:06">27:06</option>
+<option value="27:08">27:08</option>
+<option value="35">35</option>
+<option value="35:01">35:01</option>
+<option value="35:02">35:02</option>
+<option value="35:03">35:03</option>
+<option value="35:08">35:08</option>
+<option value="35:12">35:12</option>
+<option value="37">37</option>
+<option value="38">38</option>
+<option value="38:01">38:01</option>
+<option value="38:02">38:02</option>
+<option value="39">39</option>
+<option value="39:01">39:01</option>
+<option value="39:02">39:02</option>
+<option value="39:04">39:04</option>
+<option value="39:05">39:05</option>
+<option value="39:06">39:06</option>
+<option value="39:13">39:13</option>
+<option value="40">40</option>
+<option value="40:01">40:01</option>
+<option value="40:02">40:02</option>
+<option value="40:03">40:03</option>
+<option value="40:04">40:04</option>
+<option value="40:05">40:05</option>
+<option value="40:06">40:06</option>
+<option value="41">41</option>
+<option value="41:01">41:01</option>
+<option value="41:02">41:02</option>
+<option value="42">42</option>
+<option value="42:01">42:01</option>
+<option value="42:02">42:02</option>
+<option value="44">44</option>
+<option value="44:02">44:02</option>
+<option value="44:03">44:03</option>
+<option value="45">45</option>
+<option value="46">46</option>
+<option value="47">47</option>
+<option value="48">48</option>
+<option value="48:01">48:01</option>
+<option value="48:02">48:02</option>
+<option value="49">49</option>
+<option value="50">50</option>
+<option value="50:01">50:01</option>
+<option value="50:02">50:02</option>
+<option value="51">51</option>
+<option value="51:01">51:01</option>
+<option value="51:02">51:02</option>
+<option value="52">52</option>
+<option value="53">53</option>
+<option value="54">54</option>
+<option value="55">55</option>
+<option value="55:01">55:01</option>
+<option value="55:02">55:02</option>
+<option value="55:04">55:04</option>
+<option value="56">56</option>
+<option value="56:01">56:01</option>
+<option value="56:03">56:03</option>
+<option value="57">57</option>
+<option value="57:01">57:01</option>
+<option value="57:03">57:03</option>
+<option value="58">58</option>
+<option value="59">59</option>
+<option value="60">60</option>
+<option value="61">61</option>
+<option value="62">62</option>
+<option value="63">63</option>
+<option value="64">64</option>
+<option value="65">65</option>
+<option value="67">67</option>
+<option value="70">70</option>
+<option value="71">71</option>
+<option value="72">72</option>
+<option value="73">73</option>
+<option value="75">75</option>
+<option value="76">76</option>
+<option value="77">77</option>
+<option value="78">78</option>
+<option value="81">81</option>
+<option value="82">82</option>
+<option value="83:01">83:01</option></select>
+              <script type="application/json" data-for="anti.B">{"plugins":["selectize-plugin-a11y"]}</script>
+            </div>
+          </div>
+          <div class="form-group shiny-input-container">
+            <label class="control-label" id="anti.BW-label" for="anti.BW">BW</label>
+            <div>
+              <select id="anti.BW" class="form-control" multiple="multiple"><option value="4">4</option>
+<option value="6">6</option></select>
+              <script type="application/json" data-for="anti.BW">{"plugins":["selectize-plugin-a11y"]}</script>
+            </div>
+          </div>
+          <div class="form-group shiny-input-container">
+            <label class="control-label" id="anti.C-label" for="anti.C">C</label>
+            <div>
+              <select id="anti.C" class="form-control" multiple="multiple"><option value="01">01</option>
+<option value="01:02">01:02</option>
+<option value="01:03">01:03</option>
+<option value="02">02</option>
+<option value="02:02">02:02</option>
+<option value="02:10">02:10</option>
+<option value="03">03</option>
+<option value="03:02">03:02</option>
+<option value="03:03">03:03</option>
+<option value="03:04">03:04</option>
+<option value="03:05">03:05</option>
+<option value="03:06">03:06</option>
+<option value="04">04</option>
+<option value="04:01">04:01</option>
+<option value="04:03">04:03</option>
+<option value="04:04">04:04</option>
+<option value="04:07">04:07</option>
+<option value="05">05</option>
+<option value="05:01">05:01</option>
+<option value="06">06</option>
+<option value="06:02">06:02</option>
+<option value="07">07</option>
+<option value="07:01">07:01</option>
+<option value="07:02">07:02</option>
+<option value="07:04">07:04</option>
+<option value="07:06">07:06</option>
+<option value="07:18">07:18</option>
+<option value="08">08</option>
+<option value="08:01">08:01</option>
+<option value="08:02">08:02</option>
+<option value="08:03">08:03</option>
+<option value="08:04">08:04</option>
+<option value="09">09</option>
+<option value="10">10</option>
+<option value="12">12</option>
+<option value="12:02">12:02</option>
+<option value="12:03">12:03</option>
+<option value="12:04">12:04</option>
+<option value="14">14</option>
+<option value="14:02">14:02</option>
+<option value="14:03">14:03</option>
+<option value="15">15</option>
+<option value="15:02">15:02</option>
+<option value="15:04">15:04</option>
+<option value="15:05">15:05</option>
+<option value="15:06">15:06</option>
+<option value="15:09">15:09</option>
+<option value="16">16</option>
+<option value="16:01">16:01</option>
+<option value="16:02">16:02</option>
+<option value="16:04">16:04</option>
+<option value="17">17</option>
+<option value="17:01">17:01</option>
+<option value="17:03">17:03</option>
+<option value="18">18</option>
+<option value="18:01">18:01</option>
+<option value="18:02">18:02</option></select>
+              <script type="application/json" data-for="anti.C">{"plugins":["selectize-plugin-a11y"]}</script>
+            </div>
+          </div>
+          <div class="form-group shiny-input-container">
+            <label class="control-label" id="anti.DR-label" for="anti.DR">DR</label>
+            <div>
+              <select id="anti.DR" class="form-control" multiple="multiple"><option value="1">1</option>
+<option value="01:01">01:01</option>
+<option value="01:02">01:02</option>
+<option value="01:03">01:03</option>
+<option value="103">103</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="03:01">03:01</option>
+<option value="03:02">03:02</option>
+<option value="03:03">03:03</option>
+<option value="4">4</option>
+<option value="04:01">04:01</option>
+<option value="04:02">04:02</option>
+<option value="04:03">04:03</option>
+<option value="04:04">04:04</option>
+<option value="04:05">04:05</option>
+<option value="04:06">04:06</option>
+<option value="04:07">04:07</option>
+<option value="04:10">04:10</option>
+<option value="04:11">04:11</option>
+<option value="5">5</option>
+<option value="6">6</option>
+<option value="7">7</option>
+<option value="8">8</option>
+<option value="08:01">08:01</option>
+<option value="08:02">08:02</option>
+<option value="08:03">08:03</option>
+<option value="08:07">08:07</option>
+<option value="9">9</option>
+<option value="09:01">09:01</option>
+<option value="09:02">09:02</option>
+<option value="10">10</option>
+<option value="11">11</option>
+<option value="11:01">11:01</option>
+<option value="11:03">11:03</option>
+<option value="11:04">11:04</option>
+<option value="12">12</option>
+<option value="12:01">12:01</option>
+<option value="12:02">12:02</option>
+<option value="13">13</option>
+<option value="13:01">13:01</option>
+<option value="13:02">13:02</option>
+<option value="13:03">13:03</option>
+<option value="13:05">13:05</option>
+<option value="14">14</option>
+<option value="14:01">14:01</option>
+<option value="14:02">14:02</option>
+<option value="14:03">14:03</option>
+<option value="14:04">14:04</option>
+<option value="14:05">14:05</option>
+<option value="14:06">14:06</option>
+<option value="14:54">14:54</option>
+<option value="15">15</option>
+<option value="15:01">15:01</option>
+<option value="15:02">15:02</option>
+<option value="15:03">15:03</option>
+<option value="16">16</option>
+<option value="16:01">16:01</option>
+<option value="16:02">16:02</option>
+<option value="17">17</option>
+<option value="18">18</option></select>
+              <script type="application/json" data-for="anti.DR">{"plugins":["selectize-plugin-a11y"]}</script>
+            </div>
+          </div>
+          <div class="form-group shiny-input-container">
+            <label class="control-label" id="anti.DQB1-label" for="anti.DQB1">DQB1</label>
+            <div>
+              <select id="anti.DQB1" class="form-control" multiple="multiple"><option value="2">2</option>
+<option value="02:01">02:01</option>
+<option value="02:02">02:02</option>
+<option value="3">3</option>
+<option value="03:01">03:01</option>
+<option value="03:02">03:02</option>
+<option value="03:03">03:03</option>
+<option value="03:19">03:19</option>
+<option value="4">4</option>
+<option value="04:01">04:01</option>
+<option value="04:02">04:02</option>
+<option value="5">5</option>
+<option value="05:01">05:01</option>
+<option value="05:02">05:02</option>
+<option value="05:03">05:03</option>
+<option value="6">6</option>
+<option value="06:01">06:01</option>
+<option value="06:02">06:02</option>
+<option value="06:03">06:03</option>
+<option value="06:04">06:04</option>
+<option value="06:09">06:09</option>
+<option value="7">7</option>
+<option value="8">8</option>
+<option value="9">9</option></select>
+              <script type="application/json" data-for="anti.DQB1">{"plugins":["selectize-plugin-a11y"]}</script>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6" id="rightColumn">
+          <div class="form-group shiny-input-container">
+            <label class="control-label" id="anti.DQA1-label" for="anti.DQA1">DQA1</label>
+            <div>
+              <select id="anti.DQA1" class="form-control" multiple="multiple"><option value="01">01</option>
+<option value="01:01">01:01</option>
+<option value="01:02">01:02</option>
+<option value="01:03">01:03</option>
+<option value="01:04">01:04</option>
+<option value="01:05">01:05</option>
+<option value="01:06">01:06</option>
+<option value="01:07">01:07</option>
+<option value="01:08">01:08</option>
+<option value="01:09">01:09</option>
+<option value="01:10">01:10</option>
+<option value="01:11">01:11</option>
+<option value="01:12">01:12</option>
+<option value="02">02</option>
+<option value="02:01">02:01</option>
+<option value="03">03</option>
+<option value="03:01">03:01</option>
+<option value="03:02">03:02</option>
+<option value="03:03">03:03</option>
+<option value="04">04</option>
+<option value="04:01">04:01</option>
+<option value="04:02">04:02</option>
+<option value="04:04">04:04</option>
+<option value="05">05</option>
+<option value="05:01">05:01</option>
+<option value="05:02">05:02</option>
+<option value="05:03">05:03</option>
+<option value="05:04">05:04</option>
+<option value="05:05">05:05</option>
+<option value="05:06">05:06</option>
+<option value="05:07">05:07</option>
+<option value="05:08">05:08</option>
+<option value="05:09">05:09</option>
+<option value="05:10">05:10</option>
+<option value="05:11">05:11</option>
+<option value="06">06</option>
+<option value="06:01">06:01</option>
+<option value="06:02">06:02</option></select>
+              <script type="application/json" data-for="anti.DQA1">{"plugins":["selectize-plugin-a11y"]}</script>
+            </div>
+          </div>
+          <div class="form-group shiny-input-container">
+            <label class="control-label" id="anti.DPB1-label" for="anti.DPB1">DPB1</label>
+            <div>
+              <select id="anti.DPB1" class="form-control" multiple="multiple"><option value="55AAE">55AAE</option>
+<option value="55DED">55DED</option>
+<option value="55DEE">55DEE</option>
+<option value="55EAE">55EAE</option>
+<option value="84DEAV">84DEAV</option>
+<option value="84GGPM">84GGPM</option>
+<option value="84VGPM">84VGPM</option>
+<option value="01:01">01:01</option>
+<option value="02:01">02:01</option>
+<option value="02:02">02:02</option>
+<option value="03:01">03:01</option>
+<option value="04:01">04:01</option>
+<option value="04:02">04:02</option>
+<option value="05:01">05:01</option>
+<option value="06:01">06:01</option>
+<option value="08:01">08:01</option>
+<option value="09:01">09:01</option>
+<option value="10:01">10:01</option>
+<option value="11:01">11:01</option>
+<option value="13:01">13:01</option>
+<option value="14:01">14:01</option>
+<option value="15:01">15:01</option>
+<option value="16:01">16:01</option>
+<option value="17:01">17:01</option>
+<option value="18:01">18:01</option>
+<option value="19:01">19:01</option>
+<option value="20:01">20:01</option>
+<option value="21:01">21:01</option>
+<option value="22:01">22:01</option>
+<option value="23:01">23:01</option>
+<option value="24:01">24:01</option>
+<option value="25:01">25:01</option>
+<option value="26:01">26:01</option>
+<option value="27:01">27:01</option>
+<option value="28:01">28:01</option>
+<option value="29:01">29:01</option>
+<option value="30:01">30:01</option>
+<option value="31:01">31:01</option>
+<option value="34:01">34:01</option>
+<option value="35:01">35:01</option>
+<option value="38:01">38:01</option>
+<option value="39:01">39:01</option>
+<option value="40:01">40:01</option>
+<option value="45:01">45:01</option>
+<option value="51:01">51:01</option>
+<option value="55:01">55:01</option>
+<option value="57:01">57:01</option>
+<option value="59:01">59:01</option>
+<option value="80:01">80:01</option>
+<option value="81:01">81:01</option>
+<option value="85:01">85:01</option>
+<option value="90:01">90:01</option>
+<option value="100:01">100:01</option>
+<option value="104:01">104:01</option>
+<option value="105:01">105:01</option>
+<option value="106:01">106:01</option>
+<option value="107:01">107:01</option>
+<option value="124:01">124:01</option>
+<option value="126:01">126:01</option>
+<option value="130:01">130:01</option>
+<option value="131:01">131:01</option>
+<option value="132:01">132:01</option>
+<option value="135:01">135:01</option>
+<option value="137:01">137:01</option>
+<option value="152:01">152:01</option>
+<option value="184:01">184:01</option>
+<option value="233:01">233:01</option>
+<option value="398:01">398:01</option>
+<option value="1096:01">1096:01</option>
+<option value="1371:01">1371:01</option></select>
+              <script type="application/json" data-for="anti.DPB1">{"plugins":["selectize-plugin-a11y"]}</script>
+            </div>
+          </div>
+          <div class="form-group shiny-input-container">
+            <label class="control-label" id="anti.DPA1-label" for="anti.DPA1">DPA1</label>
+            <div>
+              <select id="anti.DPA1" class="form-control" multiple="multiple"><option value="01">01</option>
+<option value="01:03">01:03</option>
+<option value="01:04">01:04</option>
+<option value="01:05">01:05</option>
+<option value="01:06">01:06</option>
+<option value="01:07">01:07</option>
+<option value="01:08">01:08</option>
+<option value="01:09">01:09</option>
+<option value="01:10">01:10</option>
+<option value="01:11">01:11</option>
+<option value="01:12">01:12</option>
+<option value="02">02</option>
+<option value="02:01">02:01</option>
+<option value="02:02">02:02</option>
+<option value="02:03">02:03</option>
+<option value="02:04">02:04</option>
+<option value="02:07">02:07</option>
+<option value="03">03</option>
+<option value="03:01">03:01</option>
+<option value="03:02">03:02</option>
+<option value="03:03">03:03</option>
+<option value="04">04</option>
+<option value="04:01">04:01</option></select>
+              <script type="application/json" data-for="anti.DPA1">{"plugins":["selectize-plugin-a11y"]}</script>
+            </div>
+          </div>
+          <div class="form-group shiny-input-container">
+            <label class="control-label" id="anti.DR51-label" for="anti.DR51">DR51</label>
+            <div>
+              <select id="anti.DR51" class="form-control" multiple="multiple"><option value="51">51</option>
+<option value="5*01">5*01</option>
+<option value="5*01:01">5*01:01</option>
+<option value="5*01:02">5*01:02</option>
+<option value="5*02">5*02</option>
+<option value="5*02:02">5*02:02</option></select>
+              <script type="application/json" data-for="anti.DR51">{"plugins":["selectize-plugin-a11y"]}</script>
+            </div>
+          </div>
+          <div class="form-group shiny-input-container">
+            <label class="control-label" id="anti.DR52-label" for="anti.DR52">DR52</label>
+            <div>
+              <select id="anti.DR52" class="form-control" multiple="multiple"><option value="52">52</option>
+<option value="3*01">3*01</option>
+<option value="3*01:01">3*01:01</option>
+<option value="3*02">3*02</option>
+<option value="3*02:01">3*02:01</option>
+<option value="3*02:02">3*02:02</option>
+<option value="3*03">3*03</option>
+<option value="3*03:01">3*03:01</option></select>
+              <script type="application/json" data-for="anti.DR52">{"plugins":["selectize-plugin-a11y"]}</script>
+            </div>
+          </div>
+          <div class="form-group shiny-input-container">
+            <label class="control-label" id="anti.DR53-label" for="anti.DR53">DR53</label>
+            <div>
+              <select id="anti.DR53" class="form-control" multiple="multiple"><option value="53">53</option>
+<option value="4*01">4*01</option>
+<option value="4*01:01">4*01:01</option>
+<option value="4*01:03">4*01:03</option></select>
+              <script type="application/json" data-for="anti.DR53">{"plugins":["selectize-plugin-a11y"]}</script>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row" id="controlbuttonContainer">
+        <div id="controlButtons" align="right">
+          <a id="resetAll" href="#" class="action-button">Clear</a>
+          <button id="submitButton" type="button" class="btn btn-default action-button">Calculate</button>
+        </div>
+      </div>
+    </div>
+    <div class="row" id="outputContent">
+      <div class="row" id="calculatedCPRA">
+        <div class="col-sm-12" aria-live="assertive">
+          <div id="cpraValue" class="shiny-html-output"></div>
+        </div>
+      </div>
+      <div class="row" id="interpretationText">
+        <div class="col-sm-12">
+          <div id="outText" class="shiny-html-output"></div>
+        </div>
+      </div>
+      <div class="row" id="infoGraphic">
+        <div align="center" aria-labelledby="interpretationText" class="col-sm-12 output" tabindex="0">
+          <div id="PplPlot" class="shiny-plot-output" style="width:100%;height:400px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
