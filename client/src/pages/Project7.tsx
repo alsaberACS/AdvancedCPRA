@@ -320,52 +320,52 @@ const calculateHardyWeinbergCPRA = (
   const aggregatedLocusProbabilities: Record<string, number[]> = {};
   let weightedCPRA = 0;
 
-    // Calculate CPRA for each ethnicity
-    for (const [ethnicity, weight] of Object.entries(normalizedWeights)) {
-      const freqData = alleleFrequencies[ethnicity] || alleleFrequencies['Other'];
-      let pNoAny = 1.0; // Probability of no unacceptable antigens at any locus
-      const locusProbabilities: Record<string, { pUnacc: number; pNo: number }> = {};
-  
-      // For each locus with unacceptable antigens
-      for (const [locus, antigens] of Object.entries(unacceptableAntigens)) {
-        if (!antigens || antigens.length === 0) continue;
-  
-        const locusFreqs = freqData[locus] || {};
-        
-        // Sum frequencies of unacceptable antigens at this locus
-        let pUnacc = 0;
-        for (const antigen of antigens) {
-          // Try exact match first, then try without leading zeros
-          const freq = locusFreqs[antigen] || locusFreqs[antigen.replace(/^0+/, '')] || 0;
-          pUnacc += freq;
-        }
-        
-        // Bound to [0, 1]
-        pUnacc = Math.min(1.0, Math.max(0, pUnacc));
-        
-        // Hardy-Weinberg: P(no unacceptable at this locus) = (1 - p_unacc)²
-        const pNoLocus = Math.pow(1.0 - pUnacc, 2);
-        pNoAny *= pNoLocus;
-  
-        locusProbabilities[locus] = { pUnacc, pNo: pNoLocus };
-        
-        if (!aggregatedLocusProbabilities[locus]) {
-          aggregatedLocusProbabilities[locus] = [];
-        }
-        aggregatedLocusProbabilities[locus].push(1 - pNoLocus);
+  // Calculate CPRA for each ethnicity
+  for (const [ethnicity, weight] of Object.entries(normalizedWeights)) {
+    const freqData = alleleFrequencies[ethnicity] || alleleFrequencies['Other'];
+    let pNoAny = 1.0; // Probability of no unacceptable antigens at any locus
+    const locusProbabilities: Record<string, { pUnacc: number; pNo: number }> = {};
+
+    // For each locus with unacceptable antigens
+    for (const [locus, antigens] of Object.entries(unacceptableAntigens)) {
+      if (!antigens || antigens.length === 0) continue;
+
+      const locusFreqs = freqData[locus] || {};
+      
+      // Sum frequencies of unacceptable antigens at this locus
+      let pUnacc = 0;
+      for (const antigen of antigens) {
+        // Try exact match first, then try without leading zeros
+        const freq = locusFreqs[antigen] || locusFreqs[antigen.replace(/^0+/, '')] || 0;
+        pUnacc += freq;
       }
-  
-      // CPRA for this ethnicity = 1 - P(no unacceptable at any locus)
-      const cpraEthnicity = 1.0 - pNoAny;
-      perEthnicityResults[ethnicity] = {
-        cpra: cpraEthnicity, // Store as proportion, multiply by 100 on display
-        weight,
-        locusProbabilities
-      };
-  
-      // Add weighted contribution
-      weightedCPRA += weight * cpraEthnicity;
+      
+      // Bound to [0, 1]
+      pUnacc = Math.min(1.0, Math.max(0, pUnacc));
+      
+      // Hardy-Weinberg: P(no unacceptable at this locus) = (1 - p_unacc)²
+      const pNoLocus = Math.pow(1.0 - pUnacc, 2);
+      pNoAny *= pNoLocus;
+
+      locusProbabilities[locus] = { pUnacc, pNo: pNoLocus };
+      
+      if (!aggregatedLocusProbabilities[locus]) {
+        aggregatedLocusProbabilities[locus] = [];
+      }
+      aggregatedLocusProbabilities[locus].push(1 - pNoLocus);
     }
+
+    // CPRA for this ethnicity = 1 - P(no unacceptable at any locus)
+    const cpraEthnicity = 1.0 - pNoAny;
+    perEthnicityResults[ethnicity] = {
+      cpra: cpraEthnicity * 100,
+      weight,
+      locusProbabilities
+    };
+
+    // Add weighted contribution
+    weightedCPRA += weight * cpraEthnicity;
+  }
 
   // Calculate average locus probabilities
   const locusProbabilities: Record<string, number> = {};
@@ -1724,7 +1724,7 @@ export default function Project7Page() {
                                 <div className="flex items-center gap-3">
                                   <span className="text-sm">Weight: {(result.weight * 100).toFixed(1)}%</span>
                                   <span className="text-sm font-bold text-blue-700">
-                                    CPRA: {(result.cpra * 100).toFixed(1)}%
+                                    CPRA: {result.cpra.toFixed(1)}%
                                   </span>
                                 </div>
                               </div>

@@ -1,0 +1,1 @@
+- [CPRA reference repo & unit conventions](cpra-reference-repo.md) — github.com/alsaberACS/CPRA is a snapshot of this project (commit b13f8f7); per-ethnicity cpra is in percent; UNOS options mostly lack frequencies.
