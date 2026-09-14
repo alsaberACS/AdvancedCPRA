@@ -1,5 +1,6 @@
 import express, { type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
+import { seedIfNeeded } from "./seed";
 import { serveStatic } from "./static";
 import { createServer } from "http";
 
@@ -12,15 +13,17 @@ declare module "http" {
   }
 }
 
-app.use(
-  express.json({
-    verify: (req, _res, buf) => {
-      req.rawBody = buf;
-    },
-  }),
-);
+const jsonParser = express.json({
+  verify: (req, _res, buf) => {
+    req.rawBody = buf;
+  },
+});
+const urlencodedParser = express.urlencoded({ extended: false });
 
-app.use(express.urlencoded({ extended: false }));
+// File uploads are read as a raw body by their own route, whatever content type the client sends.
+const isRawUpload = (req: Request) => req.path === "/api/uploads";
+app.use((req, res, next) => (isRawUpload(req) ? next() : jsonParser(req, res, next)));
+app.use((req, res, next) => (isRawUpload(req) ? next() : urlencodedParser(req, res, next)));
 
 export function log(message: string, source = "express") {
   const formattedTime = new Date().toLocaleTimeString("en-US", {
@@ -51,6 +54,9 @@ app.use((req, res, next) => {
       if (capturedJsonResponse) {
         logLine += ` :: ${JSON.stringify(capturedJsonResponse)}`;
       }
+      if (logLine.length > 200) {
+        logLine = logLine.slice(0, 199) + "…";
+      }
 
       log(logLine);
     }
@@ -60,14 +66,25 @@ app.use((req, res, next) => {
 });
 
 (async () => {
+  try {
+    await seedIfNeeded();
+  } catch (err) {
+    console.error("[seed] start-up seeding failed — the calculator will report the database error until this is fixed:", err);
+  }
+
   await registerRoutes(httpServer, app);
 
   app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
     const status = err.status || err.statusCode || 500;
     const message = err.message || "Internal Server Error";
 
+    if (status >= 500) {
+      console.error(err);
+    }
+    if (res.headersSent) {
+      return;
+    }
     res.status(status).json({ message });
-    throw err;
   });
 
   // importantly only setup vite in development and after
