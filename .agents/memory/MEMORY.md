@@ -1,1 +1,2 @@
 - [CPRA reference repo & unit conventions](cpra-reference-repo.md) — github.com/alsaberACS/CPRA is a snapshot of this project (commit b13f8f7); per-ethnicity cpra is in percent; UNOS options mostly lack frequencies.
+- [Landing page conventions](landing-page-conventions.md) — "/" landing vs "/calculator"; landing styles are self-contained (don't touch global tokens); photos served as WebP from public/landing; how to screenshot animated pages.

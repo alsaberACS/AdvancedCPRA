@@ -109,3 +109,24 @@
     @apply bg-background text-foreground font-sans antialiased;
   }
 }
+
+/* Landing page: specimen motion helpers */
+@keyframes specimen-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-5deg); }
+  50% { transform: translate3d(0, -18px, 0) rotate(-2deg); }
+}
+
+@keyframes scan-line {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(110%); }
+}
+
+.specimen-drift { animation: specimen-drift 12s ease-in-out infinite; }
+.scan-line { animation: scan-line 5s linear infinite; }
+
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .specimen-drift, .scan-line { animation: none; }
+}
