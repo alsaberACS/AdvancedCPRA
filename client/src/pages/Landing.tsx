@@ -370,10 +370,6 @@ export default function Landing() {
                   Dr. Nada Al-Shatti <span className="text-sm text-[#61767a]">— Lead Researcher</span>
                 </p>
               </div>
-              <div>
-                <p className={`${mono} text-[10px] uppercase tracking-[0.15em] text-[#08766d]`}>Co-Principal Investigator</p>
-                <p className="mt-2 text-xl">Dr. Ahmad Alsaber</p>
-              </div>
               <div className={`pt-2 ${mono} text-[10px] leading-6 uppercase tracking-[0.12em] text-[#526b6f]`}>
                 Kuwait Transplant Program
                 <br />

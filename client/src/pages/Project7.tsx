@@ -15,7 +15,6 @@ import { useTranslation } from 'react-i18next';
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { cn } from '@/lib/utils';
-import drAhmadPhoto from '@assets/generated_images/professional_doctor_headshot.png';
 import { calculateHardyWeinbergCPRA, findUncoveredAntigens, findUnservedGroups } from '@shared/cpra';
 import { fetchActiveFrequencies, type ActiveFrequencies } from '@/lib/cpra-api';
 import { SaveRecordForm } from '@/components/cpra/SaveRecordForm';
@@ -1102,11 +1101,6 @@ export default function Project7Page() {
                 <Award className="w-5 h-5 text-yellow-300" />
                 <span className="text-white font-medium">Principal Investigator:</span>
                 <span className="text-blue-100">Dr. Nada Al-Shatti</span>
-              </div>
-              <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm px-6 py-3 rounded-full border border-white/20">
-                <div className="w-2 h-2 bg-indigo-500 rounded-full"></div>
-                <span className="text-white font-medium">Co-Principal Investigator:</span>
-                <span className="text-purple-100">Dr. Ahmad Alsaber</span>
               </div>
             </div>
           </div>
@@ -2313,15 +2307,11 @@ export default function Project7Page() {
                           </h3>
                           <div className="grid md:grid-cols-2 gap-6">
                             <div>
-                              <h4 className="font-semibold text-gray-800 mb-3">Principal Investigators</h4>
+                              <h4 className="font-semibold text-gray-800 mb-3">Principal Investigator</h4>
                               <div className="space-y-2 text-sm text-gray-700">
                                 <div className="flex items-center gap-2">
                                   <div className="w-2 h-2 bg-purple-500 rounded-full"></div>
                                   <span><strong>Dr. Nada Al-Shatti</strong> - Lead Researcher</span>
-                                </div>
-                                <div className="flex items-center gap-2">
-                                  <div className="w-2 h-2 bg-indigo-500 rounded-full"></div>
-                                  <span><strong>Dr. Ahmad Alsaber</strong> - Co-Principal Investigator</span>
                                 </div>
                               </div>
                             </div>
